@@ -1,6 +1,6 @@
 // Checks on the Echo Show 5 (960×480) in the bedroom, the Echo Show 8 (1280×800) in the living room, and the light
 // tiles on an Echo Show 8 as Kiosk Satellite lays it out (960×600).
-import { sleep, check, openPage, mockStates, mockReaches, callReaches, mockSet, lastCall, callLog, failCalls, ROOT_ITEMS, RADIOS, PLAYLISTS, ALBUMS, text, has, activeRoom, lightsOn, onScreen, tapTab, load, setClock, changeRoom, addEvent } from './harness.mjs';
+import { sleep, check, openPage, mockStates, mockReaches, callReaches, mockSet, lastCall, callLog, failCalls, ROOT_ITEMS, RADIOS, PLAYLISTS, ALBUMS, PODCASTS, text, has, activeRoom, lightsOn, onScreen, tapTab, load, setClock, changeRoom, addEvent } from './harness.mjs';
 
 // 4. Bedroom Show (Echo Show 5, 960×480): rail on the right; light theme.
 export async function bedroomShow5() {
@@ -123,6 +123,8 @@ export async function bedroomShow5() {
   check(await p.waitFor(`${folderNames} === ${JSON.stringify(`Back,${PLAYLISTS},Music Assistant`)}`) && await p.eval(`document.getElementById('folder-menu').classList.contains('open') && document.querySelector('#folder-menu .fav-switch .on').textContent === 'Playlists'`), 'show 5: Playlists swaps the radios for the playlists, the folder still open');
   await p.tapSel('#folder-menu .fav-switch button:nth-child(3)');
   check(await p.waitFor(`${folderNames} === ${JSON.stringify(`Back,${ALBUMS},Music Assistant`)}`) && await p.eval(`document.querySelector('#folder-menu .fav-switch .on').textContent === 'Albums'`), 'show 5: Albums swaps them for the favourite albums');
+  await p.tapSel('#folder-menu .fav-switch button:nth-child(4)');
+  check(await p.waitFor(`${folderNames} === ${JSON.stringify(`Back,${PODCASTS},Music Assistant`)}`) && await p.eval(`document.querySelector('#folder-menu .fav-switch .on').textContent === 'Podcasts'`), 'show 5: Podcasts swaps them for the favourite podcasts');
   const swr = await p.rect('#folder-menu .fav-switch');
   await p.tap(swr.l - 40, swr.y); await sleep(400);
   check(await p.eval(`document.getElementById('folder-menu').hidden`), 'a tap beside the switch closes the folder, as beside the cards');
@@ -154,6 +156,13 @@ export async function bedroomShow5() {
   await p.tapSel('#folder-menu .room-card:nth-child(4) .room-go');
   check(await callReaches((c) => c.domain === 'music_assistant' && c.service === 'play_media' && c.data.media_id === 'spotify://album/mock-random-access-memories' && c.data.media_type === 'album') && await p.waitFor(`document.getElementById('toast').textContent === 'Music · Random Access Memories'`),
     `show 5: an album plays through Music Assistant, and a toast says which (got ${JSON.stringify(await lastCall())})`);
+  await p.tapSel('#menu .menu-item[aria-label="Music"]');
+  await sleep(400);
+  await p.tapSel('#folder-menu .fav-switch button:nth-child(4)');
+  await p.waitFor(`${folderNames} === ${JSON.stringify(`Back,${PODCASTS},Music Assistant`)}`);
+  await p.tapSel('#folder-menu .room-card:nth-child(3) .room-go');
+  check(await callReaches((c) => c.domain === 'music_assistant' && c.service === 'play_media' && c.data.media_id === 'library://podcast/1' && c.data.media_type === 'podcast') && await p.waitFor(`document.getElementById('toast').textContent === 'Music · Radiolab'`),
+    `show 5: a podcast plays through Music Assistant, and a toast says which (got ${JSON.stringify(await lastCall())})`);
   bar = await box('.main .bar.group');
   const vw = await box('');
   check(bar.h > 250 && Math.abs((bar.l + bar.r) / 2 - (vw.l + vw.r) / 2) < 10 && !(await has(p, '.view.active .tile')), 'office: the ceiling light\'s dial alone, in the middle');
