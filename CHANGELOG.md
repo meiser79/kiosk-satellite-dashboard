@@ -18,6 +18,10 @@ zip of the files to copy to Home Assistant ([Updating](docs/setup.md#updating)).
   (by `area`, its key or its title). Replace
   a hand-written folder of `ks://intercom/<id>` links with
   `{ name: 'Intercom', icon: 'account-voice', link: 'ks://intercom', items: true }`.
+- **Video calls from the Intercom folder**: `video: true` on the item
+  (`{ name: 'Intercom', icon: 'account-voice', link: 'ks://intercom', items: true, video: true }`)
+  calls a kiosk with this kiosk's camera on; without it a call starts with sound alone,
+  as before. A kiosk without a camera on either end takes a voice call.
 - **German**: the page speaks English or German, the kiosk's own language unless
   `language: 'en'` or `language: 'de'` in your `config.js` says otherwise: the status,
   the menus, Settings, the detail panel, the events' days and months and Home Assistant's

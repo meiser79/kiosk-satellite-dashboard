@@ -240,7 +240,7 @@ ring of buttons on the Spot. Each item has a `name`, an `icon` and one of:
 | `items: [...]` | A folder of items, one level deep. On the Spot it opens as a ring of its own, *Back* in the middle; on the Show as a grid of cards, *Back* first |
 | `favorites: ['radio', 'playlist', 'album', 'podcast', 'audiobook']` | (on a folder) Your Music Assistant favourites, before the folder's own items |
 | `settings: true` | Settings: the theme and following the light, set on the kiosk itself (see [Settings](#settings)) |
-| `link: 'ks://intercom', items: true` | A folder of the other kiosks on Kiosk Satellite's intercom, a tap calling one (see [Calling a kiosk](#calling-a-kiosk)) |
+| `link: 'ks://intercom', items: true` | A folder of the other kiosks on Kiosk Satellite's intercom, a tap calling one, with `video: true` with the camera on (see [Calling a kiosk](#calling-a-kiosk)) |
 
 - `shape: 'round'` keeps an item to the Echo Spot, `shape: 'wide'` to the Echo Show.
 - A `ks://now-playing` item shows only while Kiosk Satellite has something to play.
@@ -303,6 +303,13 @@ music: ['radio', 'playlist'],     // or one of them, or with 'album', 'podcast' 
 per other kiosk Kiosk Satellite's intercom knows. A tap calls that kiosk straight away
 (`ks://intercom/<id>`), without Kiosk Satellite's *Call a kiosk* sheet, whose close
 button is out of reach on the round Spot. A new Echo shows up by itself.
+
+A call starts with sound alone: this kiosk's camera stays off until someone presses
+*Camera* during the call. `video: true` on the item calls with the camera on
+(`ks://intercom/<id>/video`), like the video button on Kiosk Satellite's list of kiosks:
+`{ name: 'Intercom', icon: 'account-voice', link: 'ks://intercom', items: true, video: true }`.
+Kiosk Satellite takes that link only from a tap on the kiosk's screen, and calls with
+sound alone where either kiosk cannot take video.
 
 - The kiosks of the rooms come first, in the order of `rooms`, each with the title and
   icon of its room, found through `devices`.

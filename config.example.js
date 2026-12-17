@@ -59,6 +59,8 @@ window.KIOSK_CONFIG = {
   //              kiosk whose name another one takes); one that cannot take a call
   //              now shows faded. Until Kiosk Satellite has named them, and
   //              where this kiosk's intercom is off, the item opens the link.
+  //              video: true beside it calls with this kiosk's camera on; Kiosk
+  //              Satellite calls with sound alone where either kiosk has none.
   //   favorites  (a folder, before its items) your Music Assistant favourites:
   //              'radio', 'playlist', 'album', 'podcast', 'audiobook', or several,
   //              then with a switch at the top of the screen. They play on the
@@ -79,7 +81,7 @@ window.KIOSK_CONFIG = {
     items: [
       { name: 'Now playing', icon: 'play-circle-outline', link: 'ks://now-playing' },
       { name: 'Screensaver', icon: 'weather-night', link: 'ks://screensaver' },
-      { name: 'Intercom', icon: 'account-voice', link: 'ks://intercom', items: true },
+      { name: 'Intercom', icon: 'account-voice', link: 'ks://intercom', items: true },   // video: true for video calls
       { name: 'Cameras', icon: 'cctv', link: 'ks://camera' },
       { name: 'Find my phone', icon: 'cellphone-sound', items: [
         { name: 'Alex', icon: 'cellphone', script: 'script.find_alex_phone' }, // <-- entity

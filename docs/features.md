@@ -93,7 +93,8 @@ What the page does, screen by screen. [Configuration](configuration.md) says how
   intercom, named after their rooms (or their areas in Home Assistant), and a tap calls
   one straight away, without Kiosk
   Satellite's *Call a kiosk* sheet. One that cannot take a call now (offline, *Do not
-  disturb*) shows faded. A new Echo shows up by itself.
+  disturb*) shows faded. A new Echo shows up by itself. A call starts with sound alone,
+  or with the camera on where the folder says `video: true`.
 - **Themes.** Fourteen to choose from: dark, light, Nord, E-ink, an amber CRT, a handheld
   console's greens, two desktops of the early 2000s, steampunk brass, a starship's
   console, two that move: Matrix's falling code and a synthwave sunset, and Kiosk
