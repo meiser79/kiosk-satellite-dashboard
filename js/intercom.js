@@ -7,7 +7,10 @@
  * gives no room, named after their area in Home Assistant (the one of their
  * ESPHome device), with its icon, by name; then the rest, by device name. Where two
  * would take one name, each keeps its device name. An icon in a kiosk's entry
- * in devices goes over all of these. One that
+ * in devices goes over all of these. With `video: true` on the item, a tap
+ * calls with this kiosk's camera on (ks://intercom/<id>/video); Kiosk
+ * Satellite takes that only from a tap on the screen, and calls with sound
+ * alone where either kiosk has no camera. One that
  * cannot take a call now (offline, intercom off, Do not disturb) shows
  * faded, with why on the Show's card. A kiosk listed twice under one name
  * (an old entry Kiosk Satellite's fleet still keeps) shows once. Kiosk
@@ -41,7 +44,8 @@
 
   // The other kiosks as items: the rooms' first, then the areas', then the
   // rest; none while the list is unknown or this kiosk's intercom is off.
-  function intercomItems() {
+  // `folder` is the menu item: with video: true a tap calls with the camera on.
+  function intercomItems(folder) {
     if (!roster || roster.enabled === false) return [];
     const self = roster.self && roster.self.id, selfName = slug((roster.self && roster.self.name) || '');
     const byName = new Map();
@@ -65,7 +69,7 @@
     return found.map(({ k, at }) => ({
       name: at.name && !shared(at.name) ? at.name : k.name,
       icon: entry(k).icon || at.icon || 'account-voice',
-      link: 'ks://intercom/' + encodeURIComponent(k.id),
+      link: 'ks://intercom/' + encodeURIComponent(k.id) + (folder && folder.video === true ? '/video' : ''),
       idle: k.status !== 'ready',
       state: k.status === 'ready' ? undefined : WHY[k.status] ? t(WHY[k.status]) : k.statusText,
       place: at.place,

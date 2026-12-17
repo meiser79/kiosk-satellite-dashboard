@@ -85,7 +85,7 @@
       if (it.items === true) {   // the intercom's kiosks, once Kiosk Satellite has named them; else the link
         if (!isIntercom(it)) console.warn(`config.js: items: true goes with the link ks://intercom; "${it.name}" stays a link`);
         const link = { ...it, items: undefined };
-        out.push(isIntercom(it) && !depth && intercomItems().length ? { ...link, items: [], favorites: [], list: intercomItems, kiosks: true } : link);
+        out.push(isIntercom(it) && !depth && intercomItems().length ? { ...link, items: [], favorites: [], list: () => intercomItems(it), kiosks: true } : link);
         continue;
       }
       if (!isFolder(it)) { out.push(it); continue; }

@@ -34,7 +34,8 @@ export async function insideKioskSatellite() {
 //     other kiosk: the rooms' (by their device names where a room has more than one), then the others by their
 //     area in Home Assistant (the mock's registries), then the rest; the ones that cannot take a call faded; a tap
 //     calls one. The list is kept across a reload and follows a change with the folder open; where
-//     this kiosk's intercom is off, the item opens the sheet again.
+//     this kiosk's intercom is off, the item opens the sheet again. With video: true on the item, a tap calls with
+//     the camera on (ks://intercom/<id>/video).
 export async function intercomKiosks() {
   const ks = `window.kioskSatellite = { platform: 'kiosksatellite', version: 'test', getDeviceInfo: () => Promise.resolve({}),
     getKioskState: () => Promise.resolve({ screenOn: true, mediaPlayer: { state: 'playing' } }) };`;
@@ -99,6 +100,14 @@ export async function intercomKiosks() {
   await openIntercom(p);
   await p.waitFor(`${ring}.split(',').includes('Garage')`);
   check((await follows(p, () => tapNamed(p, 'Garage'))) === 'ks://intercom/tab%201', 'intercom: a kiosk named after its area calls by its id');
+  // video: true on the item: a tap calls with the camera on.
+  p = await openPage(480, 480);
+  await p.s('Page.addScriptToEvaluateOnNewDocument', { source: ks + `(() => { let v; Object.defineProperty(window, 'KIOSK_CONFIG', { configurable: true, get: () => v,
+    set: (c) => { c.menu.items.find((i) => i.name === 'Intercom').video = true; v = c; } }); })();` });
+  await load(p, 'device=Echo+Spot+Bedroom');
+  await openIntercom(p);
+  await p.waitFor(`${ring}.split(',').includes('Garage')`);
+  check((await follows(p, () => tapNamed(p, 'Garage'))) === 'ks://intercom/tab%201/video', 'intercom: with video: true on the item, a tap calls with the camera on');
 
   const q = await openPage(960, 480);
   await q.s('Page.addScriptToEvaluateOnNewDocument', { source: ks });
